@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>機種選択</title>
+
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: radial-gradient(circle at top, #300000, #000);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 40px auto;
+      background: #120000;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    h2 {
+      color: #ff4444;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px rgba(255, 60, 60, 0.9);
+      letter-spacing: 1px;
+    }
+
+    /* ===== 機種ボタン ===== */
+    .slot-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slot-btn {
+      flex: 1;
+      background: #200000;
+      color: #fff;
+      border: 2px solid #ff3333;
+      border-radius: 14px;
+      padding: 14px 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      text-shadow: 0 0 6px rgba(255, 80, 80, 0.8);
+      box-shadow:
+        inset 0 0 10px rgba(255, 0, 0, 0.4),
+        0 0 12px rgba(255, 0, 0, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .slot-btn:hover {
+      box-shadow:
+        inset 0 0 14px rgba(255, 80, 80, 0.8),
+        0 0 20px rgba(255, 80, 80, 1);
+      transform: translateY(-2px);
+    }
+
+    /* 選択中ランプ */
+    .slot-btn.active {
+      background: #ff2222;
+      color: #000;
+      box-shadow:
+        0 0 25px rgba(255, 80, 80, 1),
+        0 0 45px rgba(255, 0, 0, 0.9);
+    }
+
+    #imageArea {
+      margin-top: 30px;
+    }
+
+    #imageArea img {
+      max-width: 100%;
+      border-radius: 12px;
+      display: none;
+      margin: 0 auto;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    }
+
+    #description {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #ffdede;
+      display: none;
+      line-height: 1.7;
+      text-shadow: 0 0 6px rgba(255, 80, 80, 0.6);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h2>好きな機種を選択してください。</h2>
+
+  <div class="slot-buttons">
+    <button class="slot-btn" onclick="showCake('plantain', this)">L東京喰種</button>
+    <button class="slot-btn" onclick="showCake('tarte', this)">S甲鉄城のカバネリ</button>
+    <button class="slot-btn" onclick="showCake('chiffon', this)">Sシンフォギア勇気の歌</button>
+  </div>
+
+  <div id="imageArea">
+    <img id="plantain" src="images/chika.png">
+    <img id="tarte" src="images/chika.png">
+    <img id="chiffon" src="images/seigi.png">
+    <p id="description"></p>
+  </div>
+
+</div>
+
+<script>
+  function showCake(id, btn) {
+
+    // 画像を全消し
+    document.querySelectorAll("#imageArea img").forEach(img => {
+      img.style.display = "none";
+    });
+
+    // ボタンのランプ消灯
+    document.querySelectorAll(".slot-btn").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    // 押したボタンを点灯
+    btn.classList.add("active");
+
+    let text = "";
+    if (id === "plantain") {
+      text = "そんな機種知らないなぁ。あなたの好きな機種はLかぐや様は告らせたいに変更だYO！！";
+    } else if (id === "tarte") {
+      text = "STタイプじゃなくてボーナスループタイプのかぐや様がお似合いですYO！！";
+    } else if (id === "chiffon") {
+      text = "これですよね？";
+    }
+
+    const img = document.getElementById(id);
+    img.style.display = "block";
+    img.classList.remove("fade-in");
+    void img.offsetWidth;
+    img.classList.add("fade-in");
+
+    const desc = document.getElementById("description");
+    desc.textContent = text;
+    desc.style.display = "block";
+    desc.classList.remove("fade-in");
+    void desc.offsetWidth;
+    desc.classList.add("fade-in");
+  }
+</script>
+
+</body>
+</html>
